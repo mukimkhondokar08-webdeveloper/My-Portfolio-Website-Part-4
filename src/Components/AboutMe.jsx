@@ -38,6 +38,7 @@ const AboutMe = () => {
             <img 
               src={mukim} // Replace with your local asset
               alt="Personal Details"
+              loading="lazy"
               className="relative z-10 w-[320px] md:w-[450px] object-contain"
             />
           </div>
@@ -73,9 +74,9 @@ const AboutMe = () => {
           </motion.p>
           
           <motion.div variants={itemFade}>
-            <a href="/about" className="px-10 py-4 bg-gradient-to-r from-[#8490ff] to-[#62bdfc] text-white font-bold text-[13px] rounded-sm shadow-xl shadow-blue-200/50 hover:shadow-blue-300/80 transition-all duration-300 uppercase tracking-widest">
+            <Link to="/about" className="px-10 py-4 bg-gradient-to-r from-[#8490ff] to-[#62bdfc] text-white font-bold text-[13px] rounded-sm shadow-xl shadow-blue-200/50 hover:shadow-blue-300/80 transition-all duration-300 uppercase tracking-widest">
               View Full Details
-            </a>
+            </Link>
           </motion.div>
         </motion.div>
 

@@ -103,16 +103,17 @@ const BlogSection = () => {
                 {/* Image */}
                 <div className="overflow-hidden relative h-64 mb-4">
                   <img 
-                    src={post.image} 
-                    alt={post.title} 
-                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
-                  />
+                      src={post.image} 
+                      alt={post.title} 
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                    />
                 </div>
 
                 {/* Meta Bar */}
                 <div className="flex items-center justify-between text-[13px] text-gray-600 mb-4">
                   <div className="flex items-center gap-2">
-                    <img src={post.authorImg} alt="" className="w-6 h-6 rounded-full" />
+                    <img src={post.authorImg} alt="" loading="lazy" className="w-6 h-6 rounded-full" />
                     <span className="hover:text-blue-600 cursor-pointer transition-colors">{post.author}</span>
                   </div>
                   <div className="flex items-center gap-4">

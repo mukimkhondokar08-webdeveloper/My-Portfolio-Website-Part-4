@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import mukim from '../Images/sazzad2.png'; // Placeholder image that mimics the style of the original
-import { Link } from 'react-router-dom';
 const Banner = () => {
   // Animation variants
   const fadeInUp = {
@@ -57,7 +56,7 @@ const Banner = () => {
             </motion.p>
             
             <motion.div variants={fadeInUp}>
-              <a href="https://flowcv.com/resume/hlv2tpw7e69u" className="group relative px-8 py-3 bg-gradient-to-r from-[#8490ff] to-[#62bdfc] text-white font-semibold text-sm rounded-sm shadow-lg hover:shadow-blue-300/50 transition-all duration-300 uppercase tracking-wider">
+              <a href="https://flowcv.com/resume/hlv2tpw7e69u" target="_blank" rel="noopener noreferrer" className="group relative px-8 py-3 bg-gradient-to-r from-[#8490ff] to-[#62bdfc] text-white font-semibold text-sm rounded-sm shadow-lg hover:shadow-blue-300/50 transition-all duration-300 uppercase tracking-wider">
                Download CV
               </a>
             </motion.div>
@@ -79,7 +78,8 @@ const Banner = () => {
               <div className="relative z-10">
                 <img 
                   src={mukim} // Placeholder that mimics the style
-                  alt="Philip Gilbert"
+                  alt="Profile photo of Mukim Khondokar"
+                  loading="lazy"
                   className="w-[300px] md:w-[450px] lg:w-[500px] object-cover"
                 />
                 

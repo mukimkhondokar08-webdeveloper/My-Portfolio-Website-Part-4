@@ -46,6 +46,7 @@ const Myself = () => {
               <img 
                 src={mukim}
                 alt="Personal Portrait" 
+                loading="lazy"
                 className="w-full h-auto object-cover rounded-lg"
               />
             </div>

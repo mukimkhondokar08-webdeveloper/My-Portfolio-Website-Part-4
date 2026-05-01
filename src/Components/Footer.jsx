@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaFacebookF, FaTwitter, FaDribbble, FaBehance, FaHeart } from 'react-icons/fa';
+import { FaFacebookF, FaTwitter, FaDribbble, FaBehance, FaHeart, FaGithub } from 'react-icons/fa';
 import { HiArrowRight } from 'react-icons/hi';
+import { BiLogoGmail } from 'react-icons/bi';
 
 const Footer = () => {
   // Animation Variants
@@ -71,10 +72,9 @@ const Footer = () => {
               Let us be social
             </p>
             <div className="flex items-center gap-6">
-              <SocialIcon icon={<FaFacebookF />} />
-              <SocialIcon icon={<FaTwitter />} />
-              <SocialIcon icon={<FaDribbble />} />
-              <SocialIcon icon={<FaBehance />} />
+              <SocialIcon icon={<FaFacebookF />} href="https://www.facebook.com/MukimAhmedSazzad/" label="Facebook" />
+              <SocialIcon icon={<FaGithub  />} href="https://github.com/mukimkhondokar08-webdeveloper" label="GitHub" />
+              <SocialIcon icon={<BiLogoGmail  />} href="mailto:mukimsazzad@gmail.com" label="Email" />
             </div>
           </motion.div>
 
@@ -85,9 +85,12 @@ const Footer = () => {
 };
 
 // Helper Component for Social Icons
-const SocialIcon = ({ icon }) => (
-  <motion.a 
-    href="#"
+const SocialIcon = ({ icon, href = '#', label = '' }) => (
+  <motion.a
+    href={href}
+    target={href && href !== '#' ? '_blank' : undefined}
+    rel={href && href !== '#' ? 'noopener noreferrer' : undefined}
+    aria-label={label}
     whileHover={{ y: -3 }}
     className="text-white hover:text-indigo-400 transition-colors duration-300 text-[15px]"
   >

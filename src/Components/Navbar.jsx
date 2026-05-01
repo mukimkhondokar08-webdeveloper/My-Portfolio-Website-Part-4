@@ -9,11 +9,11 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   const navLinks = [
-    { name: 'HOME', href: '#', active: true },
-    { name: 'ABOUT', href: '/about' },
-    { name: 'SERVICES', href: '/services' },
-    { name: 'BLOG', href: '/blog', hasDropdown: false },
-    { name: 'CONTACT', href: '/contact' },
+    { name: 'HOME', to: '/', active: true },
+    { name: 'ABOUT', to: '/about' },
+    { name: 'SERVICES', to: '/services' },
+    { name: 'BLOG', to: '/blog', hasDropdown: false },
+    { name: 'CONTACT', to: '/contact' },
   ];
 
   return (
@@ -34,16 +34,16 @@ const Navbar = () => {
           {/* Desktop Menu */}
           <div className="hidden lg:flex items-center space-x-8">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
-                href={link.href}
+                to={link.to}
                 className={`flex items-center gap-1 text-[13px] font-bold tracking-wider transition-colors duration-300 ${
                   link.active ? 'text-indigo-500' : 'text-gray-800 hover:text-indigo-500'
                 }`}
               >
                 {link.name}
                 {link.hasDropdown && <IoIosArrowDown className="text-xs" />}
-              </a>
+              </Link>
             ))}
           </div>
 
@@ -70,21 +70,19 @@ const Navbar = () => {
           >
             <div className="px-4 pt-2 pb-6 space-y-1">
               {navLinks.map((link) => (
-                <motion.a
+                <motion.div
                   initial={{ x: -20, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
                   key={link.name}
-                  href={link.href}
                   className={`block px-3 py-3 text-base font-bold tracking-widest ${
                     link.active ? 'text-indigo-500' : 'text-gray-800'
                   }`}
-                  onClick={() => setIsOpen(false)}
                 >
-                  <div className="flex justify-between items-center">
+                  <Link to={link.to} onClick={() => setIsOpen(false)} className="flex justify-between items-center">
                     {link.name}
                     {link.hasDropdown && <IoIosArrowDown />}
-                  </div>
-                </motion.a>
+                  </Link>
+                </motion.div>
               ))}
             </div>
           </motion.div>

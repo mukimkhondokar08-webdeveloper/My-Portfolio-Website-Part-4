@@ -50,7 +50,7 @@ const ContactPage = () => {
           {...fadeInUp}
           className="w-full h-[400px] bg-[#ebebeb] rounded-sm overflow-hidden flex flex-col items-center justify-center text-center px-4"
         >
-          {/* Replicating the "Google Maps Error" look from image or a real iframe */}
+      
           <div className="bg-gray-500 text-white rounded-full p-3 mb-4">
             <span className="text-2xl font-bold">!</span>
           </div>
@@ -78,8 +78,8 @@ const ContactPage = () => {
                 <HiOutlineHome />
               </div>
               <div>
-                <h4 className="text-[16px] font-semibold text-gray-800">Binghamton, New York</h4>
-                <p className="text-sm text-gray-500">4343 Hinkle Deegan Lake Road</p>
+                <h4 className="text-[16px] font-semibold text-gray-800">Dhaka, Bangladesh</h4>
+                <p className="text-sm text-gray-500">Kamarpara, Uttara,</p>
               </div>
             </motion.div>
 
@@ -88,8 +88,8 @@ const ContactPage = () => {
                 <HiOutlinePhone />
               </div>
               <div>
-                <h4 className="text-[16px] font-semibold text-gray-800">00 (958) 9865 562</h4>
-                <p className="text-sm text-gray-500">Mon to Fri 9am to 6 pm</p>
+                <h4 className="text-[16px] font-semibold text-gray-800">+8801342643962</h4>
+                <p className="text-sm text-gray-500">Everyday 9am to 6 pm</p>
               </div>
             </motion.div>
 
@@ -98,7 +98,7 @@ const ContactPage = () => {
                 <HiOutlineMail />
               </div>
               <div>
-                <h4 className="text-[16px] font-semibold text-gray-800">support@colorlib.com</h4>
+                <h4 className="text-[16px] font-semibold text-gray-800">mukimsazzad@gmail.com</h4>
                 <p className="text-sm text-gray-500">Send us your query anytime!</p>
               </div>
             </motion.div>

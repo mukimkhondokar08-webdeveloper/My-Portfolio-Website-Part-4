@@ -59,6 +59,7 @@ const BlogPage = () => {
               <img 
                 src="https://images.unsplash.com/photo-1534685785833-50c529ec3b89?auto=format&fit=crop&w=1200&q=80" 
                 alt="Main post" 
+                loading="lazy"
                 className="w-full h-auto object-cover"
               />
 
@@ -110,8 +111,8 @@ const BlogPage = () => {
 
                 {/* Gallery */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
-                  <img src="https://images.unsplash.com/photo-1490750967868-88aa35482334?auto=format&fit=crop&w=600&q=80" alt="gallery" className="w-full h-64 object-cover" />
-                  <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80" alt="gallery" className="w-full h-64 object-cover" />
+                  <img src="https://images.unsplash.com/photo-1490750967868-88aa35482334?auto=format&fit=crop&w=600&q=80" alt="gallery" loading="lazy" className="w-full h-64 object-cover" />
+                  <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80" alt="gallery" loading="lazy" className="w-full h-64 object-cover" />
                 </div>
 
                 <p className="mb-6">
@@ -123,7 +124,7 @@ const BlogPage = () => {
             {/* Prev/Next Navigation */}
             <div className="flex flex-col sm:flex-row justify-between border-t border-b border-gray-200 py-6 my-10 gap-4">
               <div className="flex items-center gap-4 group cursor-pointer">
-                <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=100" className="w-14 h-14 object-cover" alt="prev" />
+                <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=100" loading="lazy" className="w-14 h-14 object-cover" alt="prev" />
                 <div>
                   <p className="text-xs text-gray-400">Prev Post</p>
                   <h4 className="font-semibold group-hover:text-[#8490ff]">Space The Final Frontier</h4>
@@ -134,7 +135,7 @@ const BlogPage = () => {
                   <p className="text-xs text-gray-400">Next Post</p>
                   <h4 className="font-semibold group-hover:text-[#8490ff]">Telescopes 101</h4>
                 </div>
-                <img src="https://images.unsplash.com/photo-1506318137071-a8e063b4bc04?w=100" className="w-14 h-14 object-cover" alt="next" />
+                <img src="https://images.unsplash.com/photo-1506318137071-a8e063b4bc04?w=100" loading="lazy" className="w-14 h-14 object-cover" alt="next" />
               </div>
             </div>
 
@@ -155,7 +156,7 @@ const BlogPage = () => {
                 { name: 'Ina Hayes', img: 'https://i.pravatar.cc/150?u=ina' },
               ].map((comment, i) => (
                 <div key={i} className="flex gap-4 mb-8 items-start last:mb-0">
-                  <img src={comment.img} className="w-12 h-12 rounded-full" alt="avatar" />
+                  <img src={comment.img} loading="lazy" className="w-12 h-12 rounded-full" alt="avatar" />
                   <div className="flex-1">
                     <div className="flex justify-between items-center mb-1">
                       <h5 className="font-bold text-sm">{comment.name}</h5>
@@ -202,7 +203,7 @@ const BlogPage = () => {
 
             {/* Author */}
             <div className="bg-white p-8 border border-gray-100 shadow-sm text-center">
-              <img src="https://i.pravatar.cc/150?u=charlie" className="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-gray-50" alt="author" />
+              <img src="https://i.pravatar.cc/150?u=charlie" loading="lazy" className="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-gray-50" alt="author" />
               <h4 className="font-bold text-lg">Charlie Barber</h4>
               <p className="text-sm text-gray-400 mb-4">Senior Blog writer</p>
               <div className="flex justify-center gap-4 mb-4 text-gray-600">
@@ -227,7 +228,7 @@ const BlogPage = () => {
                   { title: "Asteroids telescope", img: "https://images.unsplash.com/photo-1454789548928-9efd52dc4031?w=100" },
                 ].map((post, i) => (
                   <div key={i} className="flex gap-4 items-center group cursor-pointer">
-                    <img src={post.img} className="w-20 h-16 object-cover" alt="thumb" />
+                    <img src={post.img} loading="lazy" className="w-20 h-16 object-cover" alt="thumb" />
                     <div>
                       <h5 className="text-sm font-bold group-hover:text-[#8490ff] transition-colors">{post.title}</h5>
                       <p className="text-xs text-gray-400">02 Hours ago</p>
