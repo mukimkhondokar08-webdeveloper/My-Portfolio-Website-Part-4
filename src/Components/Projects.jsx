@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiSearch, FiLink } from 'react-icons/fi';
 
@@ -17,6 +17,16 @@ const Projects = () => {
   const filteredProjects = filter === 'ALL' 
     ? projectData 
     : projectData.filter(item => item.category === filter);
+
+  const [openProject, setOpenProject] = useState(null);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpenProject(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   return (
     <section id='project' className="py-16 px-4 max-w-7xl mx-auto font-sans">
@@ -66,7 +76,8 @@ const Projects = () => {
                   src={project.img} 
                   alt={project.title}
                   loading="lazy"
-                  className="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110"
+                  onClick={() => setOpenProject(project)}
+                  className="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110 cursor-pointer"
                 />
                 
                 {/* Overlay with Icons (Animated) */}
@@ -96,6 +107,49 @@ const Projects = () => {
           ))}
         </AnimatePresence>
       </motion.div>
+
+      <AnimatePresence>
+        {openProject && (
+          <motion.div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setOpenProject(null)}
+          >
+            <motion.div
+              className="bg-white rounded-lg max-w-lg w-full mx-4 p-6 shadow-lg"
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="mb-4">
+                <img src={openProject.img} alt={openProject.title} className="w-full h-60 object-cover rounded-md" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-800 mb-1">{openProject.title} <span className="text-sm text-gray-400">#{openProject.id}</span></h3>
+              <p className="text-sm text-gray-500 mb-4">{openProject.sub}</p>
+              <div className="flex items-center justify-between gap-4">
+                <a
+                  href={openProject.link || '#'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
+                >
+                  Open Project
+                </a>
+                <button
+                  onClick={() => setOpenProject(null)}
+                  className="px-4 py-2 border rounded-md text-gray-700 hover:bg-gray-100"
+                >
+                  Close
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };
